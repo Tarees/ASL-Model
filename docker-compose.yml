@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount models directory to a clean absolute path in the container
+      - ./model:/model
+    environment:
+      - MODEL_DIR=/model
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"
+      # Mapping container port 80 (nginx) to localhost:5173 to match your habits,
+      # or standard 3000/80. Let's use 3000 or 8080.
+      # Actually, let's keep 5173 so the browser links match what you expect,
+      # OR standard http://localhost (port 80).
+      # Let's use Port 80 for "Production" feel.
+    depends_on:
+      - backend
+# Note: Browser accesses Frontend at http://localhost
+# Frontend accesses Backend at http://localhost:8000 (since it's browser-side calls)

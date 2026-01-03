@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+
+# Node
+node_modules/
+dist/
+.DS_Store
+
+# Model Files (Too large for free GitHub)
+*.h5
+*.zip
+*.keras
+model_saved*/
+*.pkl
+allocation_summary.json
